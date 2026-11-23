@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
+import { publicEnvironment } from "@/config/environment.public";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(publicEnvironment.appUrl),
   title: {
     default: "Pila",
     template: "%s | Pila",

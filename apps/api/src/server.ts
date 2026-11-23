@@ -2,9 +2,9 @@ import type { Server } from "node:http";
 import { pathToFileURL } from "node:url";
 
 import { createApp } from "#api/app.js";
+import { apiEnvironment } from "#api/config/environment.js";
 
-const DEFAULT_PORT = 4000;
-const DEFAULT_HOST = "0.0.0.0";
+export { resolvePort } from "#api/config/environment.js";
 
 type Logger = Pick<Console, "error" | "info">;
 
@@ -20,20 +20,6 @@ export type RunningApiServer = {
   server: Server;
 };
 
-export function resolvePort(value = process.env.PORT): number {
-  if (value === undefined || value === "") {
-    return DEFAULT_PORT;
-  }
-
-  const port = Number(value);
-
-  if (!Number.isInteger(port) || port < 0 || port > 65_535) {
-    throw new Error(`PORT must be an integer between 0 and 65535; received ${value}.`);
-  }
-
-  return port;
-}
-
 function closeHttpServer(server: Server): Promise<void> {
   return new Promise((resolve, reject) => {
     server.close((error) => {
@@ -48,9 +34,9 @@ function closeHttpServer(server: Server): Promise<void> {
 }
 
 export async function startApiServer(options: ApiServerOptions = {}): Promise<RunningApiServer> {
-  const host = options.host ?? DEFAULT_HOST;
+  const host = options.host ?? apiEnvironment.host;
   const logger = options.logger ?? console;
-  const port = options.port ?? resolvePort();
+  const port = options.port ?? apiEnvironment.port;
   const registerSignalHandlers = options.registerSignalHandlers ?? true;
   const app = createApp();
 

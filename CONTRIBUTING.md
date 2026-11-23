@@ -32,8 +32,12 @@ pnpm format:check
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm test:coverage
+pnpm test:e2e
 pnpm build
 ```
+
+Unit and component tests use Vitest. Frontend component tests use React Testing Library, and browser smoke tests use Playwright against a production Next.js build. Install the local Chromium test browser once with `pnpm test:e2e:install`.
 
 Use `pnpm format` and `pnpm lint:fix` for safe automatic fixes.
 

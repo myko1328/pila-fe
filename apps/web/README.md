@@ -16,6 +16,10 @@ pnpm dev
 
 Open <http://localhost:3000>.
 
+## Environment configuration
+
+Copy `.env.example` to `.env.local` when local overrides are needed. `NEXT_PUBLIC_APP_URL` is browser-visible and must never contain a secret. `API_BASE_URL` is server-only and is reserved for the Express proxy boundary. Both values must be absolute HTTP or HTTPS URLs and retain localhost defaults when omitted.
+
 ## Available pages
 
 - `/` - Initial Pila product page

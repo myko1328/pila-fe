@@ -15,6 +15,9 @@
     "start:api": "pnpm --filter @pila/api start",
     "start:web": "pnpm --filter pila-fe start",
     "test": "pnpm -r --if-present test",
+    "test:coverage": "pnpm -r --if-present test:coverage",
+    "test:e2e": "pnpm --filter pila-fe test:e2e",
+    "test:e2e:install": "pnpm --filter pila-fe test:e2e:install",
     "typecheck": "pnpm -r --if-present typecheck"
   },
   "engines": {

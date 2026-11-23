@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+import { validateWebEnvironment } from "./src/config/environment.schema";
+
+validateWebEnvironment(process.env);
+
 const nextConfig: NextConfig = {
   turbopack: {
     rules: {

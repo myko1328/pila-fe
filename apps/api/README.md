@@ -12,6 +12,10 @@ pnpm dev:api
 
 The API listens on port `4000` by default.
 
+## Environment configuration
+
+Copy `.env.example` to `.env` when local overrides are needed. `API_HOST` defaults to `0.0.0.0`, `PORT` defaults to `4000`, and `NODE_ENV` accepts only `development`, `production`, or `test`. Invalid values stop the API before it starts listening.
+
 ## Health check
 
 ```http
