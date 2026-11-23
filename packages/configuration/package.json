@@ -4,7 +4,6 @@
   "private": true,
   "description": "Shared configuration for the Pila monorepo.",
   "files": [
-    "eslint.shared.mjs",
     "tsconfig.base.json"
   ]
 }

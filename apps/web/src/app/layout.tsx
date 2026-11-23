@@ -32,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <div id="pila-app-shell">{children}</div>
+      </body>
     </html>
   );
 }

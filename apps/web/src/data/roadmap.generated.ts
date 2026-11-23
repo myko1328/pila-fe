@@ -55,9 +55,9 @@ export const roadmap: RoadmapPhase[] = [
           },
           {
             "id": "FND-004",
-            "title": "Configure linting, formatting, and repository standards",
+            "title": "Configure Biome linting, formatting, and repository standards",
             "points": 3,
-            "acceptanceCriteria": "Lint and formatting commands are available, documented, and pass on the initial codebase."
+            "acceptanceCriteria": "Biome formatting, linting, import organization, and framework-aware checks are available, documented, and pass on the initial codebase."
           },
           {
             "id": "FND-005",
@@ -75,7 +75,7 @@ export const roadmap: RoadmapPhase[] = [
             "id": "FND-007",
             "title": "Add continuous integration checks",
             "points": 5,
-            "acceptanceCriteria": "Pull-request or branch checks run installation, linting, type-checking, tests, and production builds for both the web and API workspaces."
+            "acceptanceCriteria": "Pull-request or branch checks run installation, Biome validation, type-checking, tests, and production builds for both the web and API workspaces."
           },
           {
             "id": "FND-008",
@@ -398,7 +398,7 @@ export const roadmap: RoadmapPhase[] = [
         "number": 7,
         "title": "Frontend stabilization and sign-off",
         "objective": "Make the frontend complete, testable, responsive, and ready for explicit approval before backend work begins.",
-        "totalPoints": 33,
+        "totalPoints": 35,
         "deliverable": "An approved, backend-independent reproduction of the Pila proof of concept.",
         "features": [
           {
@@ -410,7 +410,7 @@ export const roadmap: RoadmapPhase[] = [
           {
             "id": "UI-045",
             "title": "Complete cross-page responsive review",
-            "points": 5,
+            "points": 4,
             "acceptanceCriteria": "All approved screens pass review at mobile, tablet, laptop, and wide-desktop viewports without clipping or unusable controls."
           },
           {
@@ -434,7 +434,7 @@ export const roadmap: RoadmapPhase[] = [
           {
             "id": "UI-049",
             "title": "Document the component and fixture system",
-            "points": 5,
+            "points": 3,
             "acceptanceCriteria": "Developers can identify reusable components, theme tokens, fixture factories, supported states, and localization conventions."
           },
           {
@@ -442,6 +442,12 @@ export const roadmap: RoadmapPhase[] = [
             "title": "Add proof-of-concept workflow end-to-end tests",
             "points": 5,
             "acceptanceCriteria": "Automated tests cover customer discovery, joining, ticket tracking, merchant walk-in, calling, completion, settings, language, and sample clock."
+          },
+          {
+            "id": "UI-051",
+            "title": "Add proof-of-concept Vitest unit and component regression tests",
+            "points": 5,
+            "acceptanceCriteria": "Vitest and React Testing Library cases cover fixture selectors, validation, language switching, sample-clock behavior, customer queue states, merchant queue transitions, and settings interactions; regressions block frontend sign-off."
           }
         ]
       }
@@ -473,13 +479,13 @@ export const roadmap: RoadmapPhase[] = [
           {
             "id": "BE-003",
             "title": "Implement shop, hours, service, employee, and skill schema",
-            "points": 5,
+            "points": 4,
             "acceptanceCriteria": "All merchant settings represented in the approved UI have normalized persistent models and constraints."
           },
           {
             "id": "BE-004",
             "title": "Add migrations and reproducible seed data",
-            "points": 4,
+            "points": 3,
             "acceptanceCriteria": "A single documented command creates the schema and proof-of-concept sample shops, services, employees, and schedules."
           },
           {
@@ -496,9 +502,9 @@ export const roadmap: RoadmapPhase[] = [
           },
           {
             "id": "BE-007",
-            "title": "Establish database integration-test isolation",
-            "points": 3,
-            "acceptanceCriteria": "Integration tests run against isolated data and clean up deterministically."
+            "title": "Add isolated Vitest database and authentication integration tests",
+            "points": 5,
+            "acceptanceCriteria": "Vitest cases run against isolated test data and cover migrations, schema constraints, reproducible seeds, secure session creation and rejection, role checks, shop boundaries, and cross-tenant denial with deterministic cleanup."
           },
           {
             "id": "BE-008",
@@ -542,7 +548,7 @@ export const roadmap: RoadmapPhase[] = [
           {
             "id": "BE-013",
             "title": "Implement staff attendance state",
-            "points": 5,
+            "points": 4,
             "acceptanceCriteria": "Authorized users can clock staff in, place them on break, and clock them out without invalid overlapping attendance."
           },
           {
@@ -554,14 +560,14 @@ export const roadmap: RoadmapPhase[] = [
           {
             "id": "BE-015",
             "title": "Connect approved merchant settings UI to backend services",
-            "points": 4,
+            "points": 3,
             "acceptanceCriteria": "The approved UI loads and saves real settings without visual regressions or direct database access from components."
           },
           {
             "id": "BE-016",
-            "title": "Add merchant authorization integration tests",
-            "points": 3,
-            "acceptanceCriteria": "Staff, managers, owners, outsiders, and cross-shop attempts are covered for every settings area."
+            "title": "Add Vitest merchant persistence and authorization integration tests",
+            "points": 5,
+            "acceptanceCriteria": "Vitest cases cover create, read, update, validation, conflict, rollback, and audit behavior for profiles, capacity, hours, services, prices, employees, skills, and attendance across staff, managers, owners, outsiders, and cross-shop attempts."
           }
         ]
       }

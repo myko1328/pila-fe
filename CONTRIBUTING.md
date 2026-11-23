@@ -15,6 +15,7 @@
 
 ## Code standards
 
+- Biome is the source of truth for formatting, linting, import organization, and Next.js, React, Vitest, and Playwright static-analysis rules.
 - Use TypeScript for application code.
 - Preserve strict compiler settings; do not suppress errors with `any` or `@ts-ignore` without a documented reason.
 - Use `@/*` for cross-directory frontend imports and `#api/*` for cross-directory API imports.
@@ -39,7 +40,9 @@ pnpm build
 
 Unit and component tests use Vitest. Frontend component tests use React Testing Library, and browser smoke tests use Playwright against a production Next.js build. Install the local Chromium test browser once with `pnpm test:e2e:install`.
 
-Use `pnpm format` and `pnpm lint:fix` for safe automatic fixes.
+Use `pnpm format` for formatting-only changes and `pnpm lint:fix` for all safe Biome fixes. Run `pnpm quality` when you want the complete Biome validation directly.
+
+GitHub Actions repeats these checks for every pull request and push to `main`. The CI workflow also verifies dependency consistency with `pnpm peers check`, installs browser system dependencies, and publishes coverage and Playwright reports as short-lived workflow artifacts.
 
 ## Commits
 

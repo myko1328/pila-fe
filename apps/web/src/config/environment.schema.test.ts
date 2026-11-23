@@ -43,7 +43,7 @@ describe("web environment configuration", () => {
   });
 
   it("fails with the invalid server variable name", () => {
-    expect(() => parseWebServerEnvironment({ API_BASE_URL: "file:\/\/api" })).toThrow(
+    expect(() => parseWebServerEnvironment({ API_BASE_URL: "file://api" })).toThrow(
       /API_BASE_URL must be an absolute HTTP or HTTPS URL/,
     );
   });

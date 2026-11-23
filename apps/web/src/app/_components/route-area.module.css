@@ -1,0 +1,76 @@
+.page {
+  min-height: 100vh;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 84% 14%, rgb(93 205 224 / 10%), transparent 28rem), var(--pila-bg);
+}
+
+.nav {
+  width: min(1120px, 100%);
+  min-height: 5.5rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pila-border-soft);
+}
+
+.brand {
+  color: var(--pila-primary);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.075em;
+}
+
+.backLink {
+  color: var(--pila-text);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.backLink:hover {
+  color: var(--pila-primary);
+}
+
+.content {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: clamp(5rem, 12vw, 9rem) 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--pila-primary);
+  font-size: 0.82rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.content h1 {
+  margin: 0.75rem 0 0;
+  color: var(--pila-text-strong);
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.description {
+  max-width: 620px;
+  margin: 1.5rem 0 0;
+  color: var(--pila-muted);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.status {
+  width: fit-content;
+  margin: 2rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.65rem;
+  color: var(--pila-text);
+  background: var(--pila-surface);
+  font-size: 0.86rem;
+  font-weight: 700;
+}

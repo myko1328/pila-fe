@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { roadmap } from "@/data/roadmap.generated";
 import {
-  type FeatureStatus,
   currentSprintNumber,
+  type FeatureStatus,
   getFeatureStatus,
   statusLabels,
 } from "@/data/roadmap-progress";

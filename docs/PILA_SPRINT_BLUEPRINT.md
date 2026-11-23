@@ -104,10 +104,10 @@ Architecture rules:
 | FND-001 | Initialize the Next.js frontend application | 5 | `apps/web` uses TypeScript, App Router, Tailwind CSS, and pnpm; development and production builds run successfully, and the application is documented as a frontend-only boundary. |
 | FND-002 | Establish the monorepo and Express API foundation | 5 | The root pnpm workspace contains `apps/web`, `apps/api`, and the planned shared-package boundaries; the TypeScript Express API starts independently, shuts down cleanly, and exposes a tested health endpoint without a database dependency. |
 | FND-003 | Enable strict TypeScript and import aliases | 3 | Strict mode is enabled, path aliases resolve in development, tests, and production builds, and no unchecked TypeScript errors remain. |
-| FND-004 | Configure linting, formatting, and repository standards | 3 | Lint and formatting commands are available, documented, and pass on the initial codebase. |
+| FND-004 | Configure Biome linting, formatting, and repository standards | 3 | Biome formatting, linting, import organization, and framework-aware checks are available, documented, and pass on the initial codebase. |
 | FND-005 | Configure unit, component, and end-to-end test foundations | 5 | Vitest, React Testing Library, and Playwright each execute at least one passing example test. |
 | FND-006 | Add typed environment configuration | 3 | The web and API applications validate their own environment values, fail fast with clear messages, and keep browser-safe variables separate from API secrets. |
-| FND-007 | Add continuous integration checks | 5 | Pull-request or branch checks run installation, linting, type-checking, tests, and production builds for both the web and API workspaces. |
+| FND-007 | Add continuous integration checks | 5 | Pull-request or branch checks run installation, Biome validation, type-checking, tests, and production builds for both the web and API workspaces. |
 | FND-008 | Create the frontend shell and API proxy boundary | 5 | Public, customer, merchant, and future admin route areas render through a shared root layout; `/api/*` requests are rewritten to Express, and no business API is implemented inside Next.js. |
 
 **Sprint total: 34 points**
@@ -225,14 +225,15 @@ Architecture rules:
 | ID | Feature | Points | Acceptance criteria |
 |---|---|---:|---|
 | UI-044 | Add loading, empty, error, offline, and stale-data UI states | 5 | Every major customer and merchant area has a coherent non-happy-path state driven by fixtures. |
-| UI-045 | Complete cross-page responsive review | 5 | All approved screens pass review at mobile, tablet, laptop, and wide-desktop viewports without clipping or unusable controls. |
+| UI-045 | Complete cross-page responsive review | 4 | All approved screens pass review at mobile, tablet, laptop, and wide-desktop viewports without clipping or unusable controls. |
 | UI-046 | Perform final theme and visual-difference audit | 5 | Exact semantic colors are documented; automated screenshots and manual review show no unexplained high-impact differences from the proof of concept. |
 | UI-047 | Perform the frontend accessibility audit | 5 | Critical flows meet the agreed WCAG AA target for keyboard use, accessible names, focus, contrast, and status messaging. |
 | UI-048 | Run the supported-browser UI matrix | 3 | Critical mock workflows pass in current Chrome, Edge, Firefox, and Safari-equivalent automated coverage where available. |
-| UI-049 | Document the component and fixture system | 5 | Developers can identify reusable components, theme tokens, fixture factories, supported states, and localization conventions. |
+| UI-049 | Document the component and fixture system | 3 | Developers can identify reusable components, theme tokens, fixture factories, supported states, and localization conventions. |
 | UI-050 | Add proof-of-concept workflow end-to-end tests | 5 | Automated tests cover customer discovery, joining, ticket tracking, merchant walk-in, calling, completion, settings, language, and sample clock. |
+| UI-051 | Add proof-of-concept Vitest unit and component regression tests | 5 | Vitest and React Testing Library cases cover fixture selectors, validation, language switching, sample-clock behavior, customer queue states, merchant queue transitions, and settings interactions; regressions block frontend sign-off. |
 
-**Sprint total: 33 points**
+**Sprint total: 35 points**
 
 **Sprint deliverable:** An approved, backend-independent reproduction of the Pila proof of concept.
 
@@ -245,6 +246,7 @@ Backend work may begin only when:
 - Main screenshots have no unexplained material visual differences.
 - Mobile and desktop workflows pass.
 - English and Bisaya coverage is complete enough for native review.
+- The proof-of-concept Vitest unit and component regression suite passes.
 - Mock end-to-end tests pass.
 - The product owner explicitly accepts the frontend reproduction.
 
@@ -260,11 +262,11 @@ Backend work may begin only when:
 |---|---|---:|---|
 | BE-001 | Provision PostgreSQL and configure Drizzle | 5 | Local and test databases connect through validated configuration; migrations can run from an empty database. |
 | BE-002 | Implement user, merchant-account, membership, and role schema | 5 | The schema supports staff, manager, owner, and administrator membership without cross-merchant ambiguity. |
-| BE-003 | Implement shop, hours, service, employee, and skill schema | 5 | All merchant settings represented in the approved UI have normalized persistent models and constraints. |
-| BE-004 | Add migrations and reproducible seed data | 4 | A single documented command creates the schema and proof-of-concept sample shops, services, employees, and schedules. |
+| BE-003 | Implement shop, hours, service, employee, and skill schema | 4 | All merchant settings represented in the approved UI have normalized persistent models and constraints. |
+| BE-004 | Add migrations and reproducible seed data | 3 | A single documented command creates the schema and proof-of-concept sample shops, services, employees, and schedules. |
 | BE-005 | Implement authentication and secure sessions | 5 | Supported sign-in creates a secure session and protected routes reject unauthenticated access. |
 | BE-006 | Implement role and shop authorization | 5 | Every protected merchant operation checks membership and role on the server; cross-shop access tests fail safely. |
-| BE-007 | Establish database integration-test isolation | 3 | Integration tests run against isolated data and clean up deterministically. |
+| BE-007 | Add isolated Vitest database and authentication integration tests | 5 | Vitest cases run against isolated test data and cover migrations, schema constraints, reproducible seeds, secure session creation and rejection, role checks, shop boundaries, and cross-tenant denial with deterministic cleanup. |
 | BE-008 | Establish the immutable audit-event foundation | 3 | Security- and merchant-relevant mutations can record actor, shop, action, metadata, and timestamp. |
 
 **Sprint total: 35 points**
@@ -281,14 +283,23 @@ Backend work may begin only when:
 | BE-010 | Implement weekly hours and schedule overrides | 5 | Weekly schedules and special-date closures or hours persist and return in the UI contract. |
 | BE-011 | Implement service, price, duration, and buffer persistence | 5 | Services can be created, updated, enabled, and disabled with valid monetary and duration constraints. |
 | BE-012 | Implement employee and skill persistence | 5 | Employees and their supported services persist with shop-scoped authorization. |
-| BE-013 | Implement staff attendance state | 5 | Authorized users can clock staff in, place them on break, and clock them out without invalid overlapping attendance. |
+| BE-013 | Implement staff attendance state | 4 | Authorized users can clock staff in, place them on break, and clock them out without invalid overlapping attendance. |
 | BE-014 | Define API validation and error contracts | 3 | Merchant endpoints return consistent field errors, authorization errors, conflict errors, and server errors. |
-| BE-015 | Connect approved merchant settings UI to backend services | 4 | The approved UI loads and saves real settings without visual regressions or direct database access from components. |
-| BE-016 | Add merchant authorization integration tests | 3 | Staff, managers, owners, outsiders, and cross-shop attempts are covered for every settings area. |
+| BE-015 | Connect approved merchant settings UI to backend services | 3 | The approved UI loads and saves real settings without visual regressions or direct database access from components. |
+| BE-016 | Add Vitest merchant persistence and authorization integration tests | 5 | Vitest cases cover create, read, update, validation, conflict, rollback, and audit behavior for profiles, capacity, hours, services, prices, employees, skills, and attendance across staff, managers, owners, outsiders, and cross-shop attempts. |
 
 **Sprint total: 35 points**
 
 **Sprint deliverable:** Merchant configuration is persistent, authorized, audited, and connected to the approved frontend.
+
+### Phase 3 Vitest verification gate
+
+Phase 3 is complete only when:
+
+- Database migration, constraint, seed, isolation, and rollback cases pass in Vitest.
+- Authentication, session, role, shop-boundary, and cross-tenant denial cases pass in Vitest.
+- Merchant persistence, validation, authorization, conflict, and audit-event cases pass in Vitest.
+- The suites run deterministically from an empty isolated test database and leave no shared state behind.
 
 ---
 
@@ -518,6 +529,7 @@ Reached after Sprint 7.
 - Customer and merchant workflows match the reference using mock data.
 - Exact theme tokens are approved.
 - Responsive, accessibility, localization, and visual checks pass.
+- Proof-of-concept Vitest unit and component regression tests pass.
 - Backend implementation is now permitted.
 
 ## Checkpoint C - Merchant backend alpha
@@ -525,6 +537,7 @@ Reached after Sprint 7.
 Reached after Sprint 11.
 
 - Merchant settings persist.
+- Database, authentication, and merchant-persistence Vitest suites pass.
 - The real queue engine is safe under concurrency.
 - Merchant queue operations use calculated availability and wait estimates.
 
@@ -553,14 +566,14 @@ Reached after Sprint 19.
 | Phase | Sprints | Planned points |
 |---|---:|---:|
 | Phase 1 - Boilerplate | 1 | 34 |
-| Phase 2 - Reproduce the proof of concept | 6 | 206 |
+| Phase 2 - Reproduce the proof of concept | 6 | 208 |
 | Phase 3 - Database, authentication, and merchant persistence | 2 | 70 |
 | Phase 4 - Queue engine and availability | 2 | 70 |
 | Phase 5 - Public discovery and customer queue backend | 2 | 69 |
 | Phase 6 - Realtime updates and notifications | 2 | 69 |
 | Phase 7 - Security, reliability, and pilot deployment | 2 | 70 |
 | Phase 8 - Controlled pilot and learning | 2 | 66 |
-| **Total** | **19 sprints** | **654 points** |
+| **Total** | **19 sprints** | **656 points** |
 
 The point total is a planning baseline, not a commitment to fixed scope. After every phase gate, remaining estimates should be reviewed using what the team has learned.
 

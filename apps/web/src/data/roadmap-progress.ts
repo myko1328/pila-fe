@@ -9,6 +9,8 @@ export const featureProgress: Record<string, FeatureStatus> = {
   "FND-004": "done",
   "FND-005": "done",
   "FND-006": "done",
+  "FND-007": "done",
+  "FND-008": "done",
 };
 
 export const statusLabels: Record<FeatureStatus, string> = {

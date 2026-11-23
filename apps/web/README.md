@@ -18,12 +18,17 @@ Open <http://localhost:3000>.
 
 ## Environment configuration
 
-Copy `.env.example` to `.env.local` when local overrides are needed. `NEXT_PUBLIC_APP_URL` is browser-visible and must never contain a secret. `API_BASE_URL` is server-only and is reserved for the Express proxy boundary. Both values must be absolute HTTP or HTTPS URLs and retain localhost defaults when omitted.
+Copy `.env.example` to `.env.local` when local overrides are needed. `NEXT_PUBLIC_APP_URL` is browser-visible and must never contain a secret. `API_BASE_URL` is server-only and sets the Express origin used by the `/api/*` rewrite. Both values must be absolute HTTP or HTTPS URLs and retain localhost defaults when omitted. Configure `API_BASE_URL` in the frontend build environment when deploying against a hosted API.
 
 ## Available pages
 
 - `/` - Initial Pila product page
 - `/roadmap` - Public sprint and feature implementation checklist
+- `/customer` - Customer experience route shell
+- `/merchant` - Merchant workspace route shell
+- `/admin` - Reserved future administration route shell
+
+All route areas render inside the root application shell. Next.js does not own business endpoints: requests under `/api/*` are rewritten to the separate Express application in `apps/api`, with the `/api` prefix removed. During the frontend-reproduction phase, `/api/health` is the only proxied operational endpoint used by the web application.
 
 ## Roadmap source
 

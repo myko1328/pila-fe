@@ -49,4 +49,8 @@ pnpm test:e2e
 pnpm build
 ```
 
-Install Playwright's Chromium browser once with `pnpm test:e2e:install`. Use `pnpm format` and `pnpm lint:fix` to apply safe automatic formatting and lint fixes. See `CONTRIBUTING.md` for repository conventions and required checks.
+Install Playwright's Chromium browser once with `pnpm test:e2e:install`. Biome owns repository formatting, linting, and import organization. Use `pnpm format` for formatting-only changes or `pnpm lint:fix` for all safe Biome fixes. See `CONTRIBUTING.md` for repository conventions and required checks.
+
+## Continuous integration
+
+GitHub Actions runs the required checks on every pull request and every push to `main`. The validation job installs the frozen lockfile, checks dependency consistency, runs Biome, type-checks the workspaces, runs Vitest with coverage, and builds both applications. A separate browser job installs Chromium and runs Playwright against a production Next.js build. Coverage and Playwright reports are retained as workflow artifacts for 14 days.
