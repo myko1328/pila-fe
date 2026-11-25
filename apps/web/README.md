@@ -23,12 +23,21 @@ Copy `.env.example` to `.env.local` when local overrides are needed. `NEXT_PUBLI
 ## Available pages
 
 - `/` - Initial Pila product page
+- `/demo` - Local proof-of-concept reproduction surface
 - `/roadmap` - Public sprint and feature implementation checklist
 - `/customer` - Customer experience route shell
 - `/merchant` - Merchant workspace route shell
 - `/admin` - Reserved future administration route shell
 
 All route areas render inside the root application shell. Next.js does not own business endpoints: requests under `/api/*` are rewritten to the separate Express application in `apps/api`, with the `/api` prefix removed. During the frontend-reproduction phase, `/api/health` is the only proxied operational endpoint used by the web application.
+
+## Visual tokens
+
+The canonical light and dark theme values are declared in `src/app/globals.css` as semantic `--pila-color-*` properties. Their sampled proof-of-concept values and usage rules are documented in `../../docs/PILA_THEME_TOKENS.md`. Disabled controls retain their semantic colors at the shared `--pila-opacity-disabled` value.
+
+The proof-of-concept screens, controls, fixtures, and state transitions that those tokens support are recorded in `../../docs/PILA_POC_SCREEN_STATE_INVENTORY.md`. Use its stable `POC-*` identifiers when implementing or testing the reproduction.
+
+The exact body and display families, semantic type sizes, weights, tracking, and line heights are documented in `../../docs/PILA_TYPOGRAPHY_TOKENS.md`.
 
 ## Roadmap source
 

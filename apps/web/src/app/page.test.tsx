@@ -17,5 +17,6 @@ describe("Home", () => {
       "href",
       "/roadmap",
     );
+    expect(screen.getByRole("link", { name: "Open local demo" })).toHaveAttribute("href", "/demo");
   });
 });

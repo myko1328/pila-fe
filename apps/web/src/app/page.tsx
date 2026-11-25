@@ -8,9 +8,14 @@ export default function Home() {
         <Link className={styles.brand} href="/" aria-label="Pila home">
           Pila
         </Link>
-        <Link className={styles.navLink} href="/roadmap">
-          View roadmap
-        </Link>
+        <div className={styles.navLinks}>
+          <Link className={styles.navLink} href="/demo">
+            Open demo
+          </Link>
+          <Link className={styles.navLink} href="/roadmap">
+            View roadmap
+          </Link>
+        </div>
       </nav>
 
       <section className={styles.hero}>
@@ -25,14 +30,9 @@ export default function Home() {
             Follow the build
             <span aria-hidden="true">→</span>
           </Link>
-          <a
-            className={styles.secondaryAction}
-            href="https://claude.ai/artifact/QzSmBKWsZF24QUdQvNm4VZ"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View proof of concept
-          </a>
+          <Link className={styles.secondaryAction} href="/demo">
+            Open local demo
+          </Link>
         </div>
       </section>
     </main>

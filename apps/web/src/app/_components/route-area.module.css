@@ -2,7 +2,8 @@
   min-height: 100vh;
   padding: 0 clamp(1.25rem, 5vw, 5rem);
   background:
-    radial-gradient(circle at 84% 14%, rgb(93 205 224 / 10%), transparent 28rem), var(--pila-bg);
+    radial-gradient(circle at 84% 14%, rgb(var(--pila-color-accent-rgb) / 10%), transparent 28rem),
+    var(--pila-bg);
 }
 
 .nav {

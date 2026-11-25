@@ -1,6 +1,6 @@
 export type FeatureStatus = "done" | "in-progress" | "planned";
 
-export const currentSprintNumber = 1;
+export const currentSprintNumber = 2;
 
 export const featureProgress: Record<string, FeatureStatus> = {
   "FND-001": "done",
@@ -11,6 +11,9 @@ export const featureProgress: Record<string, FeatureStatus> = {
   "FND-006": "done",
   "FND-007": "done",
   "FND-008": "done",
+  "UI-001": "done",
+  "UI-002": "done",
+  "UI-003": "done",
 };
 
 export const statusLabels: Record<FeatureStatus, string> = {

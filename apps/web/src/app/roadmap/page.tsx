@@ -24,7 +24,9 @@ function StatusMark({ status }: { status: FeatureStatus }) {
 }
 
 export default function RoadmapPage() {
-  const features = roadmap.flatMap((phase) => phase.sprints.flatMap((sprint) => sprint.features));
+  const sprints = roadmap.flatMap((phase) => phase.sprints);
+  const currentSprint = sprints.find((sprint) => sprint.number === currentSprintNumber);
+  const features = sprints.flatMap((sprint) => sprint.features);
   const done = features.filter((feature) => getFeatureStatus(feature.id) === "done").length;
   const inProgress = features.filter(
     (feature) => getFeatureStatus(feature.id) === "in-progress",
@@ -71,12 +73,9 @@ export default function RoadmapPage() {
         <div className={styles.summaryLead}>
           <p className={styles.summaryLabel}>Overall delivery</p>
           <h2 id="roadmap-summary">
-            Sprint 1 of {roadmap.flatMap((phase) => phase.sprints).length}
+            Sprint {currentSprintNumber} of {sprints.length}
           </h2>
-          <p>
-            The foundation is in progress. The proof-of-concept UI reproduction begins after the
-            boilerplate is stable.
-          </p>
+          <p>{currentSprint?.objective ?? "The current sprint is being prepared."}</p>
         </div>
         <div className={styles.progressBlock}>
           <div className={styles.progressMeta}>
@@ -119,7 +118,7 @@ export default function RoadmapPage() {
           const phaseActive = phase.sprints.some((sprint) => sprint.number === currentSprintNumber);
 
           return (
-            <details className={styles.phase} key={phase.number} open={phase.number === 1}>
+            <details className={styles.phase} key={phase.number} open={phaseActive}>
               <summary>
                 <span className={styles.phaseNumber}>{String(phase.number).padStart(2, "0")}</span>
                 <span className={styles.phaseTitle}>

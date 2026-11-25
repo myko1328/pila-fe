@@ -3,8 +3,8 @@
   overflow: hidden;
   padding: 0 clamp(1.25rem, 5vw, 5rem);
   background:
-    radial-gradient(circle at 84% 14%, rgb(93 205 224 / 12%), transparent 28rem),
-    linear-gradient(180deg, #081714 0%, #071310 100%);
+    radial-gradient(circle at 84% 14%, rgb(var(--pila-color-accent-rgb) / 12%), transparent 28rem),
+    linear-gradient(180deg, var(--pila-surface) 0%, var(--pila-bg) 100%);
 }
 
 .nav {
@@ -32,6 +32,12 @@
 
 .navLink:hover {
   color: var(--pila-primary);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 3vw, 1.5rem);
 }
 
 .hero {
@@ -84,9 +90,9 @@
 }
 
 .primaryAction {
-  color: #071512;
+  color: var(--pila-color-on-accent);
   background: var(--pila-primary);
-  box-shadow: 0 0.75rem 2.5rem rgb(93 205 224 / 14%);
+  box-shadow: 0 0.75rem 2.5rem rgb(var(--pila-color-accent-rgb) / 14%);
 }
 
 .primaryAction:hover {
@@ -97,7 +103,7 @@
 .secondaryAction {
   border: 1px solid var(--pila-border);
   color: var(--pila-text);
-  background: rgb(14 34 30 / 72%);
+  background: color-mix(in srgb, var(--pila-surface) 72%, transparent);
 }
 
 .secondaryAction:hover {

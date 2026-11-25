@@ -2,7 +2,8 @@
   min-height: 100vh;
   padding: 0 clamp(1rem, 4vw, 4rem);
   background:
-    radial-gradient(circle at 80% 0%, rgb(93 205 224 / 9%), transparent 26rem), var(--pila-bg);
+    radial-gradient(circle at 80% 0%, rgb(var(--pila-color-accent-rgb) / 9%), transparent 26rem),
+    var(--pila-bg);
 }
 .nav,
 .hero,
@@ -86,8 +87,8 @@
   justify-content: center;
   border: 1px solid var(--pila-border);
   border-radius: 0.36rem;
-  color: #071512;
-  background: #0a1b17;
+  color: var(--pila-color-on-success);
+  background: var(--pila-surface-raised);
   font-size: 0.78rem;
   font-weight: 950;
 }
@@ -98,7 +99,7 @@
 .statusMark[data-status="in-progress"] {
   border-color: var(--pila-warning);
   color: var(--pila-warning);
-  background: rgb(230 169 61 / 11%);
+  background: rgb(var(--pila-color-warning-rgb) / 11%);
   font-size: 1.15rem;
 }
 .summary {
@@ -109,7 +110,7 @@
   padding: clamp(1.35rem, 3vw, 2rem);
   border: 1px solid var(--pila-border);
   border-radius: 1rem;
-  background: linear-gradient(135deg, #102823, #0b1d19);
+  background: linear-gradient(135deg, var(--pila-surface-raised), var(--pila-surface));
   box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 16%);
 }
 .summaryLead h2 {
@@ -137,7 +138,7 @@
   overflow: hidden;
   border: 1px solid var(--pila-border);
   border-radius: 999px;
-  background: #071512;
+  background: var(--pila-bg);
 }
 .progressTrack span {
   display: block;
@@ -173,11 +174,11 @@
   overflow: hidden;
   border: 1px solid var(--pila-border-soft);
   border-radius: 0.9rem;
-  background: rgb(11 28 24 / 82%);
+  background: color-mix(in srgb, var(--pila-surface) 82%, transparent);
 }
 .phase[open] {
   border-color: var(--pila-border);
-  background: #0b1d19;
+  background: var(--pila-surface);
 }
 .phase > summary {
   min-height: 5.7rem;
@@ -193,7 +194,7 @@
   display: none;
 }
 .phase > summary:hover {
-  background: rgb(93 205 224 / 3%);
+  background: rgb(var(--pila-color-accent-rgb) / 3%);
 }
 .phaseNumber {
   width: 2.75rem;
@@ -203,7 +204,7 @@
   border: 1px solid var(--pila-border);
   border-radius: 0.7rem;
   color: var(--pila-primary);
-  background: #0e2520;
+  background: var(--pila-surface-raised);
   font-family: var(--font-geist-mono);
   font-size: 0.78rem;
   font-weight: 800;
@@ -227,7 +228,7 @@
   border: 1px solid var(--pila-border);
   border-radius: 999px;
   color: var(--pila-muted);
-  background: #0a1b17;
+  background: var(--pila-bg);
   font-size: 0.68rem;
   font-weight: 800;
 }
@@ -236,9 +237,9 @@
 }
 .phaseState[data-active="true"],
 .currentBadge {
-  border-color: rgb(230 169 61 / 38%);
+  border-color: rgb(var(--pila-color-warning-rgb) / 38%);
   color: var(--pila-warning);
-  background: rgb(230 169 61 / 8%);
+  background: rgb(var(--pila-color-warning-rgb) / 8%);
 }
 .chevron {
   color: var(--pila-muted);
@@ -256,7 +257,7 @@
   overflow: hidden;
   border: 1px solid var(--pila-border-soft);
   border-radius: 0.75rem;
-  background: #081713;
+  background: var(--pila-bg);
 }
 .sprintHeader {
   display: flex;
@@ -362,7 +363,7 @@
   padding: 0.9rem 1.25rem;
   border-top: 1px solid var(--pila-border-soft);
   color: var(--pila-muted);
-  background: #0b1d19;
+  background: var(--pila-surface);
   font-size: 0.72rem;
 }
 .sprintFooter > span {
