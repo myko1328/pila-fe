@@ -1,75 +1,29 @@
 .page {
-  min-height: 100vh;
-  padding: clamp(1rem, 4vw, 2.5rem);
+  min-height: 100svh;
+  padding-top: max(var(--pila-page-padding-top), env(safe-area-inset-top, 0px));
+  padding-right: max(var(--pila-page-gutter), env(safe-area-inset-right, 0px));
+  padding-bottom: max(var(--pila-page-padding-bottom), env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--pila-page-gutter), env(safe-area-inset-left, 0px));
   background: var(--pila-bg);
 }
 
 .frame {
-  width: min(920px, 100%);
+  width: 100%;
+  max-width: var(--pila-frame-max-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pila-frame-gap);
   margin: 0 auto;
 }
 
-.nav {
-  min-height: 3.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--pila-border);
-  color: var(--pila-muted);
-  font-size: 0.88rem;
-  font-weight: 750;
-}
-
-.backLink:hover,
-.roadmapLink:hover {
-  color: var(--pila-primary);
-}
-
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: clamp(2rem, 7vw, 3.5rem) 0 1.5rem;
-}
-
-.logo {
-  margin: 0;
-  color: var(--pila-primary);
-}
-
-.tagline {
-  max-width: 440px;
-  margin: 1rem 0 0;
-  color: var(--pila-muted);
-  font-size: 0.9rem;
-}
-
-.demoBadge {
-  min-height: 2.4rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--pila-border);
-  border-radius: 0.5rem;
-  color: var(--pila-muted);
-  background: var(--pila-surface);
-}
-
-.demoBadge span {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--pila-warning);
+.frame > * {
+  min-width: 0;
 }
 
 .controlPreview {
   display: grid;
   gap: 0.8rem;
-  padding-bottom: 1.5rem;
 }
 
 .segmented {
@@ -293,14 +247,6 @@
 }
 
 @media (max-width: 520px) {
-  .nav {
-    min-height: 3.25rem;
-  }
-
-  .header {
-    display: grid;
-  }
-
   .segmented {
     width: 100%;
   }

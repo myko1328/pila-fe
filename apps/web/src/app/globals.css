@@ -34,6 +34,11 @@
   --pila-type-badge-size: 0.78rem;
   --pila-type-tag-size: 0.72rem;
   --pila-type-label-size: 0.68rem;
+  --pila-frame-max-width: 61.25rem;
+  --pila-frame-gap: 1rem;
+  --pila-page-gutter: 1rem;
+  --pila-page-padding-top: 1.125rem;
+  --pila-page-padding-bottom: 3rem;
   --pila-bg: var(--pila-color-background);
   --pila-surface: var(--pila-color-surface);
   --pila-surface-raised: var(--pila-color-surface-soft);

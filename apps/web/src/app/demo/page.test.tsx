@@ -8,10 +8,10 @@ describe("DemoPage", () => {
     render(<DemoPage />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "The Pila demo starts here." }),
+      screen.getByRole("heading", { level: 1, name: "Dinhi magsugod ang Pila demo." }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Primary cyan")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Open original reference" })).toHaveAttribute(
+    expect(screen.getByText("Pangunang cyan")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ablihi ang orihinal nga reference" })).toHaveAttribute(
       "href",
       "https://claude.ai/artifact/QzSmBKWsZF24QUdQvNm4VZ",
     );

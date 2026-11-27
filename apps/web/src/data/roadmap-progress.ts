@@ -14,6 +14,9 @@ export const featureProgress: Record<string, FeatureStatus> = {
   "UI-001": "done",
   "UI-002": "done",
   "UI-003": "done",
+  "UI-004": "done",
+  "UI-005": "done",
+  "UI-006": "done",
 };
 
 export const statusLabels: Record<FeatureStatus, string> = {

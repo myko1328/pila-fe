@@ -39,6 +39,12 @@ The proof-of-concept screens, controls, fixtures, and state transitions that tho
 
 The exact body and display families, semantic type sizes, weights, tracking, and line heights are documented in `../../docs/PILA_TYPOGRAPHY_TOKENS.md`.
 
+The shared 980-pixel application frame, mobile/tablet gutters, safe-area behavior, and verified viewport measurements are documented in `../../docs/PILA_RESPONSIVE_FRAME.md`.
+
+The reusable Pila wordmark, product statement, responsive header wrapping, and tab-local demo-status badge are documented in `../../docs/PILA_HEADER.md`.
+
+The scoped `react-i18next` setup, Bisaya-default locale state, selector behavior, and translation coverage are documented in `../../docs/PILA_LOCALIZATION.md`.
+
 ## Roadmap source
 
 The canonical sprint plan is stored at:

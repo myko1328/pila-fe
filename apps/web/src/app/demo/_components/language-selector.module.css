@@ -1,0 +1,34 @@
+.selector {
+  min-inline-size: 0;
+  display: inline-flex;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.5rem;
+  background: var(--pila-surface);
+}
+
+.selector button {
+  min-height: 2.25rem;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  color: var(--pila-muted);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.selector button[aria-pressed="true"] {
+  color: var(--pila-color-on-accent);
+  background: var(--pila-primary);
+}
+
+.selector button:focus-visible {
+  outline: 3px solid var(--pila-primary);
+  outline-offset: -3px;
+}
+
+.selector button[aria-pressed="true"]:focus-visible {
+  outline-color: var(--pila-color-on-accent);
+}
