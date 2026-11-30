@@ -1,0 +1,227 @@
+.button {
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 850;
+  cursor: pointer;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.button:active:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(0);
+}
+
+.primary {
+  color: var(--pila-color-on-accent);
+  background: var(--pila-primary);
+}
+
+.secondary {
+  border-color: var(--pila-border);
+  color: var(--pila-text);
+  background: var(--pila-surface-raised);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--pila-primary);
+}
+
+.danger {
+  border-color: var(--pila-danger);
+  color: var(--pila-danger);
+  background: transparent;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.fieldLabel {
+  color: var(--pila-text-strong);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.input {
+  min-height: 3rem;
+  width: 100%;
+  padding: 0.68rem 0.8rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.5rem;
+  color: var(--pila-text);
+  background: var(--pila-surface);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--pila-muted);
+}
+
+.input:focus {
+  border-color: var(--pila-primary);
+  box-shadow: 0 0 0 3px rgb(var(--pila-color-accent-rgb) / 18%);
+  outline: 0;
+}
+
+.fieldError .input {
+  border-color: var(--pila-danger);
+}
+
+.fieldSuccess .input {
+  border-color: var(--pila-success);
+}
+
+.fieldMessage {
+  margin: 0;
+  color: var(--pila-muted);
+  font-size: 0.85rem;
+}
+
+.fieldError .fieldMessage {
+  color: var(--pila-danger);
+}
+
+.fieldSuccess .fieldMessage {
+  color: var(--pila-success);
+}
+
+.card {
+  padding: 1.15rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.65rem;
+  background: var(--pila-surface-raised);
+}
+
+.cardSuccess {
+  border-color: var(--pila-success);
+}
+
+.cardError {
+  border-color: var(--pila-danger);
+}
+
+.tabList {
+  width: 100%;
+  min-inline-size: 0;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.5rem;
+  background: var(--pila-surface);
+}
+
+.tab {
+  min-width: 0;
+  min-height: 2.875rem;
+  flex: 1 1 50%;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  color: var(--pila-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab:hover:not([aria-selected="true"]) {
+  color: var(--pila-text);
+  background: var(--pila-surface-raised);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--pila-color-on-accent);
+  background: var(--pila-primary);
+}
+
+.tab:focus-visible {
+  z-index: 1;
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+.badge {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 999px;
+  color: var(--pila-muted);
+  background: var(--pila-surface);
+  font-size: var(--pila-type-badge-size);
+  font-weight: 700;
+}
+
+.badgeSuccess {
+  border-color: var(--pila-success);
+  color: var(--pila-success);
+}
+
+.badgeWarning {
+  border-color: var(--pila-warning);
+  color: var(--pila-warning);
+}
+
+.badgeError {
+  border-color: var(--pila-danger);
+  color: var(--pila-danger);
+}
+
+.metric {
+  min-width: 0;
+}
+
+.metricLabel,
+.metricValue,
+.metricHelper {
+  margin: 0;
+}
+
+.metricLabel {
+  color: var(--pila-muted);
+}
+
+.metricValue {
+  margin-top: 0.12rem;
+  color: var(--pila-text-strong);
+}
+
+.metricHelper {
+  margin-top: 0.25rem;
+  color: var(--pila-muted);
+  font-size: var(--pila-type-helper-size);
+}
+
+.metricSuccess .metricValue {
+  color: var(--pila-success);
+}
+
+.metricWarning .metricValue {
+  color: var(--pila-warning);
+}
+
+@media (max-width: 520px) {
+  .tab {
+    padding-inline: 0.6rem;
+  }
+}

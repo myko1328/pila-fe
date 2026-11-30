@@ -21,6 +21,9 @@ test("visitors can open the roadmap from the landing page", async ({ page }) => 
   await expect(page.getByText("UI-004", { exact: true })).toBeVisible();
   await expect(page.getByText("UI-005", { exact: true })).toBeVisible();
   await expect(page.getByText("UI-006", { exact: true })).toBeVisible();
+  await expect(page.getByText("UI-007", { exact: true })).toBeVisible();
+  await expect(page.getByText("UI-008", { exact: true })).toBeVisible();
+  await expect(page.getByText("UI-009", { exact: true })).toBeVisible();
 });
 
 test("visitors can open the local proof-of-concept demo", async ({ page }) => {
@@ -35,7 +38,11 @@ test("visitors can open the local proof-of-concept demo", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "Sample Gupitan Express" }),
   ).toBeVisible();
-  await expect(page.getByText("Gibanabana nga hulat", { exact: true })).toBeVisible();
+  await expect(
+    page
+      .getByRole("tabpanel", { name: "Kustomer ko" })
+      .getByText("Gibanabana nga hulat", { exact: true }),
+  ).toBeVisible();
 
   const initialUrl = page.url();
   const english = page.getByRole("button", { name: "English" });
@@ -51,6 +58,105 @@ test("visitors can open the local proof-of-concept demo", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "The Pila demo starts here." }),
   ).toBeVisible();
   expect(page.url()).toBe(initialUrl);
+
+  const customerRole = page.getByRole("tab", { name: "I'm a customer" });
+  const merchantRole = page.getByRole("tab", { name: "I run a shop" });
+  await expect(customerRole).toHaveAttribute("aria-selected", "true");
+  await expect(merchantRole).toHaveAttribute("aria-selected", "false");
+
+  await merchantRole.click();
+
+  await expect(merchantRole).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel", { name: "I run a shop" })).toContainText(
+    "Sample Barbershop",
+  );
+  expect(page.url()).toBe(initialUrl);
+
+  await bisaya.click();
+  await expect(page.getByRole("tab", { name: "Tag-iya ko sa shop" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page.getByText("Bukas hangtod 7:00 PM · 2 ang naka-duty")).toBeVisible();
+});
+
+test("role tabs match the reference and support keyboard navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/demo");
+
+  const customer = page.getByRole("tab", { name: "Kustomer ko" });
+  const merchant = page.getByRole("tab", { name: "Tag-iya ko sa shop" });
+
+  const geometry = await page.getByRole("tablist", { name: "Pilia ang role" }).evaluate((list) => {
+    const listRect = list.getBoundingClientRect();
+    const selected = list.querySelector('[aria-selected="true"]');
+    if (!(selected instanceof HTMLElement)) {
+      throw new Error("Missing selected role tab");
+    }
+    const tabRect = selected.getBoundingClientRect();
+    const listStyle = getComputedStyle(list);
+    const tabStyle = getComputedStyle(selected);
+
+    return {
+      list: {
+        border: listStyle.border,
+        borderRadius: listStyle.borderRadius,
+        height: listRect.height,
+        width: listRect.width,
+      },
+      tab: {
+        fontSize: tabStyle.fontSize,
+        fontWeight: tabStyle.fontWeight,
+        height: tabRect.height,
+        padding: tabStyle.padding,
+        width: tabRect.width,
+      },
+    };
+  });
+
+  expect(geometry.list).toMatchObject({ borderRadius: "8px", height: 48, width: 980 });
+  expect(geometry.tab).toMatchObject({
+    fontSize: "16px",
+    fontWeight: "700",
+    height: 46,
+    padding: "8px 14px",
+    width: 489,
+  });
+
+  await customer.focus();
+  await customer.press("ArrowRight");
+  await expect(merchant).toBeFocused();
+  await expect(merchant).toHaveAttribute("aria-selected", "true");
+
+  await merchant.press("Home");
+  await expect(customer).toBeFocused();
+  await expect(customer).toHaveAttribute("aria-selected", "true");
+});
+
+test("shared UI primitives expose accessible visual states in both themes", async ({ page }) => {
+  await page.goto("/demo");
+
+  await expect(page.getByRole("heading", { name: "Reusable UI primitives" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Dili mahimo" })).toBeDisabled();
+  await expect(page.getByLabel("Sayop nga value")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByText("Isulod ang hustong value.")).toBeVisible();
+  await expect(page.getByText("Bukas", { exact: true })).toBeVisible();
+
+  const primary = page.getByRole("button", { name: "Pangunang aksyon" });
+  await primary.focus();
+  await expect(primary).toBeFocused();
+
+  const themeColors = await page.evaluate(() => {
+    const root = document.documentElement;
+    root.dataset.theme = "light";
+    const light = getComputedStyle(root).getPropertyValue("--pila-color-accent").trim();
+    root.dataset.theme = "dark";
+    const dark = getComputedStyle(root).getPropertyValue("--pila-color-accent").trim();
+    root.removeAttribute("data-theme");
+    return { dark, light };
+  });
+
+  expect(themeColors).toEqual({ dark: "#5cc6db", light: "#0b6477" });
 });
 
 test("the proof-of-concept hierarchy remains exact on mobile and desktop", async ({ page }) => {

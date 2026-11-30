@@ -45,6 +45,12 @@ The reusable Pila wordmark, product statement, responsive header wrapping, and t
 
 The scoped `react-i18next` setup, Bisaya-default locale state, selector behavior, and translation coverage are documented in `../../docs/PILA_LOCALIZATION.md`.
 
+The accessible customer and merchant role tabs, keyboard model, panel relationship, and reference geometry are documented in `../../docs/PILA_ROLE_TABS.md`.
+
+The reusable button, field, card, tab, badge, and metric components and their supported interaction states are documented in `../../docs/PILA_UI_PRIMITIVES.md`.
+
+The normalized sample fixtures, reducer-backed local store, selector boundary, and fixture integrity rules are documented in `../../docs/PILA_MOCK_STATE.md`.
+
 ## Roadmap source
 
 The canonical sprint plan is stored at:

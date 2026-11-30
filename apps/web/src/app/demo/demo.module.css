@@ -21,48 +21,6 @@
   min-width: 0;
 }
 
-.controlPreview {
-  display: grid;
-  gap: 0.8rem;
-}
-
-.segmented {
-  width: fit-content;
-  min-inline-size: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(6rem, 1fr));
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--pila-border);
-  border-radius: 0.55rem;
-  background: var(--pila-surface);
-}
-
-.segmented span {
-  min-height: 2.45rem;
-  display: grid;
-  place-items: center;
-  padding: 0.5rem 0.85rem;
-  color: var(--pila-muted);
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-.segmented span[data-active="true"] {
-  color: var(--pila-color-on-accent);
-  background: var(--pila-primary);
-}
-
-.roleTabs {
-  width: 100%;
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.roleTabs span {
-  min-height: 3.2rem;
-}
-
 .previewPanel {
   padding: clamp(1.4rem, 5vw, 2.25rem);
   border: 1px solid var(--pila-border);
@@ -87,6 +45,86 @@
   color: var(--pila-muted);
   font-size: 1rem;
   line-height: var(--pila-type-body-line);
+}
+
+.merchantHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.merchantHeading h1,
+.merchantSummary {
+  margin: 0;
+}
+
+.primitiveShowcase {
+  padding: clamp(1.4rem, 5vw, 2.25rem);
+  border: 1px solid var(--pila-border);
+  border-radius: 0.8rem;
+  background: var(--pila-surface);
+}
+
+.primitiveShowcaseHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.primitiveShowcaseHeading h2,
+.primitiveIntro {
+  margin: 0;
+}
+
+.primitiveShowcaseHeading h2 {
+  margin-top: 0.45rem;
+}
+
+.primitiveIntro {
+  max-width: 720px;
+  margin-top: 0.75rem;
+  color: var(--pila-muted);
+}
+
+.primitiveShowcase > section {
+  margin-top: 1rem;
+}
+
+.primitiveActions,
+.primitiveBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.primitiveGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.primitiveFields {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.primitiveMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.merchantSummary {
+  margin-top: 0.45rem;
+  color: var(--pila-success);
+  font-weight: 700;
 }
 
 .typeSpecimen {
@@ -247,8 +285,16 @@
 }
 
 @media (max-width: 520px) {
-  .segmented {
-    width: 100%;
+  .primitiveGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .primitiveActions {
+    display: grid;
+  }
+
+  .primitiveMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .actions {
