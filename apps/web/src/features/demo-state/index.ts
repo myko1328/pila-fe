@@ -1,20 +1,34 @@
 export { DemoStateProvider, useDemoState } from "./demo-state-provider";
 export { demoFixtures } from "./fixtures";
 export {
+  type CustomerShopResult,
   formatClockTime,
+  formatCutoffTime,
   formatPeso,
+  isOpenAt,
   localizeService,
   resolveDemoLocale,
+  resolveShopAvailabilityStatus,
+  type ServiceAvailability,
+  type ShopAvailabilityStatus,
   type ShopQueueMetrics,
   selectCustomerShop,
+  selectCustomerShopResults,
   selectEmployeesForShop,
   selectMerchantShop,
   selectScheduleForShop,
   selectService,
+  selectServiceAvailability,
   selectShopQueueMetrics,
   selectTicketsForShop,
 } from "./selectors";
-export { createInitialDemoState, type DemoAction, demoStateReducer } from "./store";
+export {
+  clockTimeFromDate,
+  createInitialDemoState,
+  type DemoAction,
+  demoStateReducer,
+  resolveSampleClockTime,
+} from "./store";
 export type {
   DailyHours,
   DemoFixtures,
@@ -24,6 +38,7 @@ export type {
   EmployeeFixture,
   EmployeeId,
   LocalizedText,
+  SampleClock,
   ScheduleFixture,
   ScheduleId,
   ServiceFixture,

@@ -22,6 +22,11 @@
 }
 
 .previewPanel {
+  display: grid;
+  gap: 1rem;
+}
+
+.merchantPanel {
   padding: clamp(1.4rem, 5vw, 2.25rem);
   border: 1px solid var(--pila-border);
   border-radius: 0.8rem;
@@ -47,6 +52,276 @@
   line-height: var(--pila-type-body-line);
 }
 
+.customerWorkspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.discoveryCard,
+.joinSheet,
+.shopCard {
+  padding: clamp(1.1rem, 4vw, 1.5rem);
+  border: 1px solid var(--pila-border);
+  border-radius: 0.8rem;
+  background: var(--pila-surface);
+}
+
+.discoveryCard h2 {
+  margin: 0;
+}
+
+.serviceOptions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.serviceOption {
+  min-height: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.65rem;
+  color: var(--pila-text);
+  text-align: left;
+  background: var(--pila-surface-raised);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.serviceOption:hover {
+  border-color: var(--pila-primary);
+  transform: translateY(-1px);
+}
+
+.serviceOption:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--pila-primary) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.serviceOption[data-selected] {
+  border-color: var(--pila-primary);
+  box-shadow: inset 0 0 0 1px var(--pila-primary);
+  color: var(--pila-text-strong);
+  background: color-mix(in srgb, var(--pila-primary) 10%, var(--pila-surface-raised));
+}
+
+.serviceName {
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.allClosed {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.8rem;
+  background: var(--pila-surface);
+}
+
+.shops {
+  display: grid;
+  gap: 1rem;
+}
+
+.shopCard > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.shopCard h3,
+.address,
+.shopPrice,
+.shopStats,
+.shopStats dd,
+.note {
+  margin: 0;
+}
+
+.shopCard h3 {
+  color: var(--pila-text-strong);
+}
+
+.address {
+  margin-top: 0.35rem;
+  color: var(--pila-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.address a,
+.linkButton {
+  color: var(--pila-primary);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.openPill {
+  flex: 0 0 auto;
+  padding: 0.38rem 0.6rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.openPill[data-status="open"] {
+  border-color: color-mix(in srgb, var(--pila-success) 38%, transparent);
+  color: var(--pila-success);
+  background: color-mix(in srgb, var(--pila-success) 8%, transparent);
+}
+
+.openPill[data-status="closed"] {
+  color: var(--pila-muted);
+  background: var(--pila-bg);
+}
+
+.openPill[data-status="full"],
+.openPill[data-status="too-late"] {
+  border-color: color-mix(in srgb, var(--pila-warning) 42%, transparent);
+  color: var(--pila-warning);
+  background: color-mix(in srgb, var(--pila-warning) 8%, transparent);
+}
+
+.openPill[data-status="no-qualified-staff"] {
+  border-color: color-mix(in srgb, var(--pila-danger) 42%, transparent);
+  color: var(--pila-danger);
+  background: color-mix(in srgb, var(--pila-danger) 8%, transparent);
+}
+
+.shopCard[data-status="closed"] {
+  border-color: var(--pila-border-soft);
+}
+
+.shopPrice {
+  margin-top: 1rem;
+  color: var(--pila-text-strong);
+  font-weight: 800;
+}
+
+.shopStats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.shopStats > div {
+  min-width: 0;
+  padding: 0.75rem;
+  border-radius: 0.55rem;
+  background: var(--pila-surface-raised);
+}
+
+.shopStats dt {
+  color: var(--pila-muted);
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.shopStats dd {
+  margin-top: 0.25rem;
+  color: var(--pila-text-strong);
+  font-weight: 900;
+}
+
+.note {
+  margin-top: 0.9rem;
+  color: var(--pila-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.button,
+.linkButton {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button {
+  min-height: 2.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.9rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.55rem;
+  color: var(--pila-text);
+  background: var(--pila-surface-raised);
+  font-weight: 850;
+}
+
+.primaryButton {
+  border-color: var(--pila-primary);
+  color: var(--pila-color-on-accent);
+  background: var(--pila-primary);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.linkButton {
+  margin-top: 0.5rem;
+  padding: 0;
+  background: transparent;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.label {
+  color: var(--pila-muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.field input {
+  min-height: 2.85rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.55rem;
+  color: var(--pila-text);
+  background: var(--pila-bg);
+  font: inherit;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.serviceCount {
+  color: var(--pila-success);
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
 .merchantHeading {
   display: flex;
   flex-wrap: wrap;
@@ -59,6 +334,70 @@
 .merchantHeading h1,
 .merchantSummary {
   margin: 0;
+}
+
+.sampleClock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.8rem;
+  background: var(--pila-surface);
+}
+
+.sampleClockField {
+  min-width: min(100%, 15rem);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sampleClockLabel {
+  color: var(--pila-text-strong);
+  font-size: 0.86rem;
+  font-weight: 850;
+}
+
+.sampleClockField select {
+  min-height: 2.85rem;
+  padding: 0.65rem 2.35rem 0.65rem 0.75rem;
+  border: 1px solid var(--pila-border);
+  border-radius: 0.55rem;
+  color: var(--pila-text);
+  background-color: var(--pila-surface-raised);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--pila-muted) 50%),
+    linear-gradient(135deg, var(--pila-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1rem) 50%,
+    calc(100% - 0.72rem) 50%;
+  background-repeat: no-repeat;
+  background-size: 0.3rem 0.3rem;
+  font: inherit;
+  font-weight: 750;
+  appearance: none;
+}
+
+.sampleClockField select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--pila-primary) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.sampleClockCopy {
+  text-align: right;
+}
+
+.sampleClockCopy p {
+  margin: 0;
+  color: var(--pila-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.sampleClockCopy p:first-child {
+  color: var(--pila-text-strong);
+  font-weight: 800;
 }
 
 .primitiveShowcase {
@@ -270,21 +609,33 @@
   border-color: var(--pila-primary);
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 1.2rem 0 2rem;
-  color: var(--pila-muted);
-  font-size: 0.8rem;
-}
-
-.footer strong {
-  color: var(--pila-success);
-}
-
 @media (max-width: 520px) {
+  .sampleClock {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sampleClockCopy {
+    text-align: left;
+  }
+
+  .serviceOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shopCard > header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shopStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .buttonRow {
+    display: grid;
+  }
+
   .primitiveGrid {
     grid-template-columns: 1fr;
   }
@@ -299,5 +650,11 @@
 
   .actions {
     display: grid;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 820px) {
+  .serviceOptions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

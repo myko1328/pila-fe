@@ -2,6 +2,7 @@ export const demoResources = {
   ceb: {
     translation: {
       actions: {
+        changelog: "Tan-awa ang changelog",
         originalReference: "Ablihi ang orihinal nga reference",
         roadmap: "Tan-awa ang plano sa implementasyon",
       },
@@ -9,12 +10,23 @@ export const demoResources = {
         eyebrow: "Lokal nga reproduction sa proof of concept",
         heading: "Dinhi magsugod ang Pila demo.",
         intro:
-          "Kini ang dedikadong Next.js page diin kopyahon ang linked Claude artifact, feature matag feature. Aktibo na ang eksaktong mga kolor, type hierarchy, responsive frame, ug pinulongan; ang ubang controls ug mock interactions moabot sa nahibiling UI sprint.",
+          "Pilia ang serbisyo nga imong gikinahanglan ug tan-awa kung pila ka sample shop ang bukas. Lokal ug sample data lang ang tanang impormasyon niini.",
       },
-      footer: {
-        implemented: "Na-implement:",
-        summary: "visual foundation, role tabs, UI primitives, ug typed mock state",
-        next: "Kompleto ang Sprint 2 · sunod: customer discovery UI",
+      customer: {
+        allClosed: "Sirado ang tanang shop karon.",
+        cancel: "Kanselahon",
+        getNumber: "Kuhaa ang akong numero",
+        joining: "Joining {{shop}} · {{service}} · {{price}}",
+        privacy:
+          "Ngalan ug serbisyo ra ang i-save, ug papason kini sa katapusan sa adlaw. Ang detalye, presyo ug oras dinhi mga sample.",
+        tryClock: "Sulayi ang sample sa 2:00 PM",
+        yourName: "Imong ngalan",
+      },
+      clock: {
+        current: "Gigamit nga oras: {{time}}",
+        helper: "Alang lang sa demo; dili mausab ang oras sa imong device.",
+        realTime: "Tinuod nga oras",
+        title: "Sample nga oras",
       },
       header: {
         status: "Demo · sa kini nga tab ra",
@@ -69,6 +81,12 @@ export const demoResources = {
         customer: "Kustomer ko",
         merchant: "Tag-iya ko sa shop",
       },
+      serviceSelector: {
+        ariaLabel: "Pilia ang serbisyo",
+        heading: "Unsa imong kinahanglan?",
+        openCount: "{{count}} ang bukas karon",
+        optionLabel: "{{service}} {{count}} ang bukas karon",
+      },
       merchant: {
         eyebrow: "Shop",
         intro:
@@ -76,11 +94,40 @@ export const demoResources = {
         summary: "Bukas hangtod {{closesAt}} · {{onDuty}} ang naka-duty",
       },
       shop: {
+        availability: {
+          closed: {
+            action: "Sirado karon",
+            badge: "Sirado",
+            message: "Sirado karon.",
+          },
+          full: {
+            action: "Puno na ang pila",
+            badge: "Puno",
+            message: "Puno na ang pila.",
+          },
+          noQualifiedStaff: {
+            action: "Walay available nga staff",
+            badge: "Walay staff",
+            message: "Walay naka-duty nga staff para niini nga serbisyo.",
+          },
+          tooLate: {
+            action: "Ulahi na sa pag-apil",
+            badge: "Hapit magsira",
+            message: "Ulahi na aron mahuman sa dili pa magsira.",
+          },
+        },
+        closed: "Sirado karon",
+        cutoff: "Pwede kumuha og numero hangtod {{time}}",
         helper: "Ang helper copy klarong mabasa nga dili makigkompetensya sa queue statistics.",
+        joinQueue: "Apil sa pila",
+        map: "Mapa",
+        openUntil: "Bukas hangtod {{time}}",
         price: "{{service}} · {{price}} · {{duration}} min",
         sample: "Sample",
         stats: {
           estimate: "Gibanabana nga hulat",
+          freeStaff: "Libre nga staff",
+          serving: "Gi-serbisyohan",
           spots: "Nahabilin nga lugar",
           waiting: "Naghulat",
         },
@@ -90,6 +137,7 @@ export const demoResources = {
   en: {
     translation: {
       actions: {
+        changelog: "View changelog",
         originalReference: "Open original reference",
         roadmap: "View implementation plan",
       },
@@ -97,12 +145,23 @@ export const demoResources = {
         eyebrow: "Local proof-of-concept reproduction",
         heading: "The Pila demo starts here.",
         intro:
-          "This is the dedicated Next.js page where the linked Claude artifact will be reproduced feature by feature. Its exact colors, type hierarchy, responsive frame, and language state are now active; the remaining controls and mock interactions arrive in the rest of the UI sprint.",
+          "Choose the service you need and see how many sample shops are open. Everything here remains local sample data.",
       },
-      footer: {
-        implemented: "Implemented:",
-        summary: "visual foundation, role tabs, UI primitives, and typed mock state",
-        next: "Sprint 2 complete · next: customer discovery UI",
+      customer: {
+        allClosed: "All shops are closed right now.",
+        cancel: "Cancel",
+        getNumber: "Get my number",
+        joining: "Joining {{shop}} · {{service}} · {{price}}",
+        privacy:
+          "Only your name and service are saved, and they are cleared at the end of the day. Details, prices, and times here are samples.",
+        tryClock: "Try the 2:00 PM sample",
+        yourName: "Your name",
+      },
+      clock: {
+        current: "Time in use: {{time}}",
+        helper: "Demo only; this does not change your device clock.",
+        realTime: "Real time",
+        title: "Sample clock",
       },
       header: {
         status: "Demo · this tab only",
@@ -157,6 +216,12 @@ export const demoResources = {
         customer: "I'm a customer",
         merchant: "I run a shop",
       },
+      serviceSelector: {
+        ariaLabel: "Choose a service",
+        heading: "What do you need?",
+        openCount: "{{count}} open now",
+        optionLabel: "{{service}} {{count}} open now",
+      },
       merchant: {
         eyebrow: "Shop",
         intro:
@@ -164,11 +229,40 @@ export const demoResources = {
         summary: "Open until {{closesAt}} · {{onDuty}} on duty",
       },
       shop: {
+        availability: {
+          closed: {
+            action: "Closed right now",
+            badge: "Closed",
+            message: "Closed right now.",
+          },
+          full: {
+            action: "The queue is full",
+            badge: "Full",
+            message: "The queue is full.",
+          },
+          noQualifiedStaff: {
+            action: "No staff available",
+            badge: "No staff",
+            message: "No staff on duty for this service.",
+          },
+          tooLate: {
+            action: "Too late to join",
+            badge: "Closing soon",
+            message: "Too late to finish before closing.",
+          },
+        },
+        closed: "Closed right now",
+        cutoff: "You can take a number until {{time}}",
         helper: "Helper copy stays readable without competing with queue statistics.",
+        joinQueue: "Join queue",
+        map: "Map",
+        openUntil: "Open until {{time}}",
         price: "{{service}} · {{price}} · {{duration}} min",
         sample: "Sample",
         stats: {
           estimate: "Est. wait",
+          freeStaff: "Free staff",
+          serving: "Being served",
           spots: "Spots left",
           waiting: "Waiting",
         },

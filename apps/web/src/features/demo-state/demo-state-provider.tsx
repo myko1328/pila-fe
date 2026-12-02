@@ -16,10 +16,18 @@ type DemoStore = {
   state: DemoState;
 };
 
+type DemoStateProviderProps = PropsWithChildren<{
+  initialState?: DemoState;
+}>;
+
 const DemoStateContext = createContext<DemoStore | null>(null);
 
-export function DemoStateProvider({ children }: PropsWithChildren) {
-  const [state, dispatch] = useReducer(demoStateReducer, undefined, createInitialDemoState);
+export function DemoStateProvider({ children, initialState }: DemoStateProviderProps) {
+  const [state, dispatch] = useReducer(
+    demoStateReducer,
+    initialState,
+    (providedState) => providedState ?? createInitialDemoState(),
+  );
 
   return (
     <DemoStateContext.Provider value={{ dispatch, state }}>{children}</DemoStateContext.Provider>

@@ -1,5 +1,6 @@
 export type DemoLocale = "ceb" | "en";
 export type DemoRole = "customer" | "merchant";
+export type SampleClock = "real-time" | "10:00" | "14:00" | "18:45" | "20:30";
 
 export type ServiceId = "car-wash" | "check-up" | "haircut" | "massage" | "shave";
 export type ShopId =
@@ -19,7 +20,12 @@ export type EmployeeId =
   | "nina"
   | "rhea"
   | "tony";
-export type ScheduleId = "clinic-hours" | "evening-hours" | "standard-hours";
+export type ScheduleId =
+  | "carwash-hours"
+  | "clinic-hours"
+  | "evening-hours"
+  | "spa-hours"
+  | "standard-hours";
 export type TicketId = "b02" | "b03" | "b04" | "b05" | "b06" | "g01" | "g02" | "g03";
 
 export type LocalizedText = Record<DemoLocale, string>;
@@ -89,6 +95,8 @@ export type DemoState = {
   customerShopId: ShopId;
   fixtures: DemoFixtures;
   merchantShopId: ShopId;
+  sampleClock: SampleClock;
+  sampleTime: string;
   selectedRole: DemoRole;
   selectedServiceId: ServiceId;
 };
