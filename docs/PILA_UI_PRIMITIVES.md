@@ -1,6 +1,9 @@
 # Pila shared UI primitives
 
 UI-008 establishes the reusable component layer used by the customer and merchant interfaces.
+
+The temporary component specimen is intentionally hidden from `/demo`; the primitives remain available
+to the feature screens and retain their unit coverage.
 The implementation lives in `apps/web/src/components/ui` and is displayed on `/demo` as a
 localized state specimen.
 

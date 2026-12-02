@@ -9,6 +9,9 @@ export default function Home() {
           Pila
         </Link>
         <div className={styles.navLinks}>
+          <Link className={styles.navLink} href="/changelog">
+            Changelog
+          </Link>
           <Link className={styles.navLink} href="/demo">
             Open demo
           </Link>

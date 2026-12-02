@@ -32,13 +32,13 @@ export const roadmap: RoadmapPhase[] = [
         "number": 1,
         "title": "Project foundation",
         "objective": "Create a reliable monorepo containing an independently runnable Next.js frontend and Node.js/Express API foundation that can support the full proof-of-concept reproduction.",
-        "totalPoints": 34,
-        "deliverable": "A clean, tested monorepo with a deployable Next.js frontend and an independently runnable Express health service, ready for visual implementation.",
+        "totalPoints": 35,
+        "deliverable": "A clean, tested monorepo with a deployable Next.js frontend, an independently runnable Express health service, and public roadmap and changelog surfaces ready for visual implementation.",
         "features": [
           {
             "id": "FND-001",
             "title": "Initialize the Next.js frontend application",
-            "points": 5,
+            "points": 3,
             "acceptanceCriteria": "`apps/web` uses TypeScript, App Router, Tailwind CSS, and pnpm; development and production builds run successfully, and the application is documented as a frontend-only boundary."
           },
           {
@@ -82,6 +82,12 @@ export const roadmap: RoadmapPhase[] = [
             "title": "Create the frontend shell and API proxy boundary",
             "points": 5,
             "acceptanceCriteria": "Public, customer, merchant, and future admin route areas render through a shared root layout; `/api/*` requests are rewritten to Express, and no business API is implemented inside Next.js."
+          },
+          {
+            "id": "FND-009",
+            "title": "Create the public product changelog",
+            "points": 3,
+            "acceptanceCriteria": "A responsive `/changelog` route presents dated, source-controlled product updates, completed feature groups, and the next planned implementation separately from the roadmap checklist."
           }
         ]
       }

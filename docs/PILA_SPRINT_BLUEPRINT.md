@@ -101,7 +101,7 @@ Architecture rules:
 
 | ID | Feature | Points | Acceptance criteria |
 |---|---|---:|---|
-| FND-001 | Initialize the Next.js frontend application | 5 | `apps/web` uses TypeScript, App Router, Tailwind CSS, and pnpm; development and production builds run successfully, and the application is documented as a frontend-only boundary. |
+| FND-001 | Initialize the Next.js frontend application | 3 | `apps/web` uses TypeScript, App Router, Tailwind CSS, and pnpm; development and production builds run successfully, and the application is documented as a frontend-only boundary. |
 | FND-002 | Establish the monorepo and Express API foundation | 5 | The root pnpm workspace contains `apps/web`, `apps/api`, and the planned shared-package boundaries; the TypeScript Express API starts independently, shuts down cleanly, and exposes a tested health endpoint without a database dependency. |
 | FND-003 | Enable strict TypeScript and import aliases | 3 | Strict mode is enabled, path aliases resolve in development, tests, and production builds, and no unchecked TypeScript errors remain. |
 | FND-004 | Configure Biome linting, formatting, and repository standards | 3 | Biome formatting, linting, import organization, and framework-aware checks are available, documented, and pass on the initial codebase. |
@@ -109,10 +109,11 @@ Architecture rules:
 | FND-006 | Add typed environment configuration | 3 | The web and API applications validate their own environment values, fail fast with clear messages, and keep browser-safe variables separate from API secrets. |
 | FND-007 | Add continuous integration checks | 5 | Pull-request or branch checks run installation, Biome validation, type-checking, tests, and production builds for both the web and API workspaces. |
 | FND-008 | Create the frontend shell and API proxy boundary | 5 | Public, customer, merchant, and future admin route areas render through a shared root layout; `/api/*` requests are rewritten to Express, and no business API is implemented inside Next.js. |
+| FND-009 | Create the public product changelog | 3 | A responsive `/changelog` route presents dated, source-controlled product updates, completed feature groups, and the next planned implementation separately from the roadmap checklist. |
 
-**Sprint total: 34 points**
+**Sprint total: 35 points**
 
-**Sprint deliverable:** A clean, tested monorepo with a deployable Next.js frontend and an independently runnable Express health service, ready for visual implementation.
+**Sprint deliverable:** A clean, tested monorepo with a deployable Next.js frontend, an independently runnable Express health service, and public roadmap and changelog surfaces ready for visual implementation.
 
 **Excluded:** Database integration, authentication, external APIs, realtime behavior, business API endpoints, and production queue logic.
 

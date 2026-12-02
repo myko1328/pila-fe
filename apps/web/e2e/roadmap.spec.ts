@@ -14,7 +14,7 @@ test("visitors can open the roadmap from the landing page", async ({ page }) => 
 
   await expect(page).toHaveURL(/\/roadmap$/);
   await expect(page.getByRole("heading", { level: 1, name: "Product roadmap" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Sprint 2 of 19" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Sprint 3 of 19" })).toBeVisible();
   await expect(page.getByText("UI-001", { exact: true })).toBeVisible();
   await expect(page.getByText("UI-002", { exact: true })).toBeVisible();
   await expect(page.getByText("UI-003", { exact: true })).toBeVisible();
@@ -26,23 +26,42 @@ test("visitors can open the roadmap from the landing page", async ({ page }) => 
   await expect(page.getByText("UI-009", { exact: true })).toBeVisible();
 });
 
+test("visitors can review shipped updates in the changelog", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Changelog" }).click();
+
+  await expect(page).toHaveURL(/\/changelog$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Changelog" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Availability states and sample clock completed" }),
+  ).toBeVisible();
+  await expect(page.getByText("UI-015 · 3 points")).toBeVisible();
+});
+
 test("visitors can open the local proof-of-concept demo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Open local demo" }).click();
 
   await expect(page).toHaveURL(/\/demo$/);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Dinhi magsugod ang Pila demo." }),
+    page.getByRole("heading", { level: 2, name: "Unsa imong kinahanglan?" }),
   ).toBeVisible();
-  await expect(page.getByText("Pangunang cyan")).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Sample Gupitan Express" }),
+    page.getByRole("heading", { level: 3, name: /Sample Gupitan Express/ }),
   ).toBeVisible();
   await expect(
     page
       .getByRole("tabpanel", { name: "Kustomer ko" })
-      .getByText("Gibanabana nga hulat", { exact: true }),
+      .getByText("Gibanabana nga hulat", { exact: true })
+      .first(),
   ).toBeVisible();
+
+  const haircut = page.getByRole("button", { name: "Gupit 2 ang bukas karon" });
+  const massage = page.getByRole("button", { name: "Hilot 1 ang bukas karon" });
+  await expect(haircut).toHaveAttribute("aria-pressed", "true");
+  await massage.click();
+  await expect(massage).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { level: 3, name: /Sample Hilot & Spa/ })).toBeVisible();
 
   const initialUrl = page.url();
   const english = page.getByRole("button", { name: "English" });
@@ -54,9 +73,7 @@ test("visitors can open the local proof-of-concept demo", async ({ page }) => {
 
   await expect(english).toHaveAttribute("aria-pressed", "true");
   await expect(bisaya).toHaveAttribute("aria-pressed", "false");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "The Pila demo starts here." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "What do you need?" })).toBeVisible();
   expect(page.url()).toBe(initialUrl);
 
   const customerRole = page.getByRole("tab", { name: "I'm a customer" });
@@ -78,6 +95,29 @@ test("visitors can open the local proof-of-concept demo", async ({ page }) => {
     "true",
   );
   await expect(page.getByText("Bukas hangtod 7:00 PM · 2 ang naka-duty")).toBeVisible();
+});
+
+test("the sample clock reproduces deterministic availability states", async ({ page }) => {
+  await page.goto("/demo");
+
+  const sampleClock = page.getByRole("combobox", { name: "Sample nga oras" });
+  await expect(sampleClock).toHaveValue("14:00");
+  await expect(page.getByText("Gigamit nga oras: 2:00 PM")).toBeVisible();
+
+  await sampleClock.selectOption("18:45");
+  await expect(page.getByText("Gigamit nga oras: 6:45 PM")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Hugas sa awto 0 ang bukas karon" })).toBeVisible();
+  await expect(page.getByText("Hapit magsira", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ulahi na sa pag-apil" })).toBeDisabled();
+
+  await sampleClock.selectOption("20:30");
+  await expect(page.getByText("Sirado ang tanang shop karon.")).toBeVisible();
+  await page.getByRole("button", { name: "Sulayi ang sample sa 2:00 PM" }).click();
+  await expect(sampleClock).toHaveValue("14:00");
+
+  await sampleClock.selectOption("real-time");
+  await expect(sampleClock).toHaveValue("real-time");
+  await expect(page.getByText(/Gigamit nga oras:/)).toBeVisible();
 });
 
 test("role tabs match the reference and support keyboard navigation", async ({ page }) => {
@@ -133,18 +173,16 @@ test("role tabs match the reference and support keyboard navigation", async ({ p
   await expect(customer).toHaveAttribute("aria-selected", "true");
 });
 
-test("shared UI primitives expose accessible visual states in both themes", async ({ page }) => {
+test("the service selector exposes accessible visual states in both themes", async ({ page }) => {
   await page.goto("/demo");
 
-  await expect(page.getByRole("heading", { name: "Reusable UI primitives" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Dili mahimo" })).toBeDisabled();
-  await expect(page.getByLabel("Sayop nga value")).toHaveAttribute("aria-invalid", "true");
-  await expect(page.getByText("Isulod ang hustong value.")).toBeVisible();
-  await expect(page.getByText("Bukas", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Reusable UI primitives" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Pag-ahit 1 ang bukas karon" })).toBeVisible();
 
-  const primary = page.getByRole("button", { name: "Pangunang aksyon" });
-  await primary.focus();
-  await expect(primary).toBeFocused();
+  const haircut = page.getByRole("button", { name: "Gupit 2 ang bukas karon" });
+  await haircut.focus();
+  await expect(haircut).toBeFocused();
+  await expect(haircut).toHaveAttribute("aria-pressed", "true");
 
   const themeColors = await page.evaluate(() => {
     const root = document.documentElement;
